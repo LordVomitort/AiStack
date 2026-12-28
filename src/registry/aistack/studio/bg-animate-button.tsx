@@ -135,9 +135,7 @@ export interface UnifiedButtonProps extends React.ButtonHTMLAttributes<HTMLButto
 const BgAnimateButton = React.forwardRef<HTMLButtonElement, UnifiedButtonProps>(
   (
     {
-      variant = "primary",
       size = "default",
-      showBackground = false,
       rounded = "full",
       shadow = "soft",
       gradient = null,
@@ -148,6 +146,8 @@ const BgAnimateButton = React.forwardRef<HTMLButtonElement, UnifiedButtonProps>(
     },
     ref,
   ) => {
+    delete (props as { variant?: unknown }).variant;
+    delete (props as { showBackground?: unknown }).showBackground;
     const Comp = asChild ? Slot : "button";
 
     return (

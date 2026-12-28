@@ -67,7 +67,6 @@ const num = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
 const outOf = (value: number, max: number) => `${num.format(value)} out of ${max}`;
 
 function Stars({
-  variant: _variant,
   value: valueProp,
   defaultValue = null,
   onValueChange,
@@ -81,6 +80,7 @@ function Stars({
   className,
   ...rest
 }: StarRatingProps) {
+  delete rest.variant;
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange);
   const [hover, setHover] = useState<number | null>(null);
   const [burst, setBurst] = useState({ upTo: 0, n: 0 });
@@ -198,7 +198,6 @@ function StarGlyph({ fill, pop, delay = 0, preview }: { fill: number; pop?: bool
 /* ---------- Thumbs ---------- */
 
 function Thumbs({
-  variant: _variant,
   value: valueProp,
   defaultValue = null,
   onValueChange,
@@ -211,6 +210,7 @@ function Thumbs({
   className,
   ...rest
 }: ThumbsRatingProps) {
+  delete (rest as { variant?: unknown }).variant;
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange);
   const [burst, setBurst] = useState(0);
   const cls = ["ui-rtgc", "ui-rtgc--thumbs", className].filter(Boolean).join(" ");

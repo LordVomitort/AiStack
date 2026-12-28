@@ -571,9 +571,10 @@ export function FeatureCarousel({
   step2img1Class = defaultClasses.step2img1,
   step2img2Class = defaultClasses.step2img2,
   step3imgClass = defaultClasses.step3img,
-  step4imgClass = defaultClasses.step4img,
+  
   ...props
 }: FeatureCarouselProps) {
+  delete (props as { step4imgClass?: unknown }).step4imgClass;
   const { currentNumber: step, increment } = useNumberCycler();
   const [isAnimating, setIsAnimating] = useState(false);
 

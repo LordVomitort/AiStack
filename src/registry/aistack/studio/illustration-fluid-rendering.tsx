@@ -106,7 +106,6 @@ export function FluidRendering({
   connectorStroke = "var(--border)",
   connectorLineColor = "color-mix(in oklab, var(--muted-foreground) 60%, transparent)",
   logoColor = "var(--card-foreground)",
-  textColor = "var(--foreground)",
   mutedTextColor = "var(--muted-foreground)",
   topIcon,
   upperMidIcon,
@@ -115,6 +114,7 @@ export function FluidRendering({
   className,
   ...props
 }: FluidRenderingProps) {
+  delete (props as { textColor?: unknown }).textColor;
   const idBase = useId().replaceAll(":", "");
   const shadowFilterId = `${idBase}-fluid-rendering-shadow`;
   const imgMaskId = `${idBase}-img-mask`;

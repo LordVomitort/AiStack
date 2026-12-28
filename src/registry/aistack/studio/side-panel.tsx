@@ -40,6 +40,7 @@ export const SidePanel = forwardRef<HTMLDivElement, PanelContainerProps>(
     return (
       <ResizablePanel>
         <motion.div
+          ref={ref}
           className={cn(
             "w-[160px] rounded-r-[44px] bg-neutral-900 md:w-[260px]",
             className,

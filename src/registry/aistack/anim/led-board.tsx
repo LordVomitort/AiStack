@@ -140,11 +140,11 @@ function createMatrix(rows: number, cols: number) {
     .map(() => Array(cols).fill(false));
 }
 
-interface Board {
-  rows: number;
-  cols: number;
-  matrix: boolean[][];
-}
+// interface Board {
+//   rows: number;
+//   cols: number;
+//   matrix: boolean[][];
+// }
 
 function createBoard(word: string) {
   const rows = 15;

@@ -125,15 +125,19 @@ function useDemo(active: boolean) {
   }, [active, index]);
 
   return DEMO_FILES.slice(0, index + 1).map<ChangedFile>(
-    ({ ms: _ms, ...file }, i) =>
-      i < index
+    (demo, i) => {
+      const file: ChangedFile & { ms?: number } = { ...demo };
+      delete file.ms;
+
+      return i < index
         ? file
         : {
             ...file,
             additions: Math.round(file.additions * progress),
             deletions: Math.round(file.deletions * progress),
             writing: true,
-          }
+        }
+    }
   );
 }
 

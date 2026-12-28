@@ -36,10 +36,10 @@ export interface SecurityCheckpointLineLayerProps extends React.ComponentProps<"
 export function SecurityCheckpointBlueLines({
   lines,
   mounted,
-  cardLeft: _cardLeft,
   className,
   ...props
 }: SecurityCheckpointLineLayerProps) {
+  delete (props as {cardLeft?: unknown}).cardLeft;
   return (
     <div
       data-slot="security-checkpoint-blue-lines"
