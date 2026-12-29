@@ -55,7 +55,6 @@ export const BgAnimateDemo = () => {
             <BgAnimateButton
               key={animations}
               gradient={gradients[i + 2]}
-              variant="ghost"
               animation={animations}
             >
               {animations}
