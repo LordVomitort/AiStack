@@ -153,11 +153,7 @@ const reasonOf = (error: unknown) =>
     ? error.message
     : "Something went wrong. Try again.";
 
-const toItem = (row: Row): MemoryItem => {
-  const item: MemoryItem & { state?: RowState } = { ...row };
-  delete item.state;
-  return item;
-}
+const toItem = ({ state: _, ...item }: Row): MemoryItem => item;
 
 export default function AIMemory({
   title = "Assistant",

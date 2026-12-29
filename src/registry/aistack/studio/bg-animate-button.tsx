@@ -115,12 +115,10 @@ const buttonVariants = cva(
 );
 
 export interface UnifiedButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "success" | "secondary" | "destructive" | "ghost";
   size?: "sm" | "lg" | "default";
   shadow?: "flat" | "soft" | "base" | "deep" | "deeper";
   rounded?: "full" | "xl" | "2xl" | "3xl" | "sm" | "xs" | "base";
   asChild?: boolean;
-  showBackground?: boolean;
   animation?: "spin" | "pulse" | "spin-slow" | "spin-fast" | "spin";
   gradient?:
     | "sunrise"
@@ -146,8 +144,6 @@ const BgAnimateButton = React.forwardRef<HTMLButtonElement, UnifiedButtonProps>(
     },
     ref,
   ) => {
-    delete (props as { variant?: unknown }).variant;
-    delete (props as { showBackground?: unknown }).showBackground;
     const Comp = asChild ? Slot : "button";
 
     return (

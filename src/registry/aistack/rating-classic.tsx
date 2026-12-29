@@ -198,6 +198,7 @@ function StarGlyph({ fill, pop, delay = 0, preview }: { fill: number; pop?: bool
 /* ---------- Thumbs ---------- */
 
 function Thumbs({
+  variant: _variant,
   value: valueProp,
   defaultValue = null,
   onValueChange,
@@ -210,7 +211,6 @@ function Thumbs({
   className,
   ...rest
 }: ThumbsRatingProps) {
-  delete (rest as { variant?: unknown }).variant;
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange);
   const [burst, setBurst] = useState(0);
   const cls = ["ui-rtg", "ui-rtg--thumbs", className].filter(Boolean).join(" ");

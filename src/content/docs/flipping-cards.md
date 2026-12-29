@@ -6,20 +6,20 @@
 
 `FlippingCards` is bare bones: a responsive grid wrapper and sized flip items. Each `FlippingCards.Item` wraps Flip Card mechanics — use `Item.Front` and `Item.Back` for face markup.
 
-The demo shows a typography grid with per-card accent colors via `getFlippingCardsAccent(index)`.
+The demo shows a typography grid with per-card accent colors via `getFlippingCardsAccent()`.
 
 ```tsx
 import FlippingCards, { getFlippingCardsAccent } from "@/components/ui/flipping-cards";
 
 <FlippingCards>
-  {items.map((item, index) => (
+  {items.map((item) => (
     <FlippingCards.Item key={item.id}>
       <FlippingCards.Item.Front className="flex bg-white p-4">
         <span>{item.label}</span>
       </FlippingCards.Item.Front>
       <FlippingCards.Item.Back
         className="flex flex-col p-4"
-        style={{ backgroundColor: getFlippingCardsAccent(index) }}
+        style={{ backgroundColor: getFlippingCardsAccent() }}
       >
         <p>{item.detail}</p>
       </FlippingCards.Item.Back>
