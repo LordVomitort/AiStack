@@ -29,7 +29,8 @@ const FlippingCards = Object.assign(FlippingCardsRoot, {
   Item: typeof FlippingCardsItemWithFaces;
 };
 
-export function getFlippingCardsAccent() {
+export function getFlippingCardsAccent(index?: number) {
+  void index; // kept for API compatibility
   return "var(--accent)";
 }
 

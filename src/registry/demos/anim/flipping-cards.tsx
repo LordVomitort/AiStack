@@ -61,7 +61,7 @@ export default function FlippingCardsDemo() {
           </FlippingCards.Item.Front>
           <FlippingCards.Item.Back
             className="flex flex-col justify-between overflow-hidden py-4 text-accent-foreground"
-            style={{ backgroundColor: getFlippingCardsAccent() }}
+            style={{ backgroundColor: getFlippingCardsAccent(index) }}
           >
             <img alt="" src={item.image} className="size-32 px-2" />
             <Marquee

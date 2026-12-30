@@ -37,6 +37,10 @@ export default function FeatureCarouselDemo() {
               "pointer-events-none w-[90%] overflow-hidden rounded-t-[24px] border border-stone-100/10 transition-all duration-500 dark:border-stone-700",
               "top-[50%] left-[5%] md:top-[30%] md:left-[68px]",
             )}
+            step4imgClass={cn(
+              "pointer-events-none w-[90%] overflow-hidden rounded-t-[24px] border border-stone-100/10 transition-all duration-500 dark:border-stone-700",
+              "top-[50%] left-[5%] md:top-[30%] md:left-[68px]",
+            )}
             // Example images
             image={{
               step1light1:

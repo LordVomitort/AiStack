@@ -76,6 +76,7 @@ interface FeatureCarouselProps extends CardProps {
   step2img1Class?: string;
   step2img2Class?: string;
   step3imgClass?: string;
+  step4imgClass?: string;
   image: ImageSet;
 }
 
@@ -570,8 +571,10 @@ export function FeatureCarousel({
   step2img1Class = defaultClasses.step2img1,
   step2img2Class = defaultClasses.step2img2,
   step3imgClass = defaultClasses.step3img,
+  step4imgClass = defaultClasses.step4img,
   ...props
 }: FeatureCarouselProps) {
+  void step4imgClass; //kept for API compatibility
   const { currentNumber: step, increment } = useNumberCycler();
   const [isAnimating, setIsAnimating] = useState(false);
 

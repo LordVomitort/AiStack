@@ -32,6 +32,8 @@ export interface FluidRenderingProps extends Omit<
   connectorLineColor?: string;
   // Logo
   logoColor?: string;
+  // Text color for destination cards
+  textColor?: string;
   mutedTextColor?: string;
   // Custom icons for destination cards
   topIcon?: ReactNode;
@@ -104,6 +106,7 @@ export function FluidRendering({
   connectorStroke = "var(--border)",
   connectorLineColor = "color-mix(in oklab, var(--muted-foreground) 60%, transparent)",
   logoColor = "var(--card-foreground)",
+  textColor = "var(--foreground)",
   mutedTextColor = "var(--muted-foreground)",
   topIcon,
   upperMidIcon,
@@ -112,6 +115,7 @@ export function FluidRendering({
   className,
   ...props
 }: FluidRenderingProps) {
+  void textColor; // kept for API compatibility
   const idBase = useId().replaceAll(":", "");
   const shadowFilterId = `${idBase}-fluid-rendering-shadow`;
   const imgMaskId = `${idBase}-img-mask`;
