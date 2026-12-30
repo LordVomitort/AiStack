@@ -32,8 +32,6 @@ export interface FluidRenderingProps extends Omit<
   connectorLineColor?: string;
   // Logo
   logoColor?: string;
-  // Text color for destination cards
-  textColor?: string;
   mutedTextColor?: string;
   // Custom icons for destination cards
   topIcon?: ReactNode;
@@ -114,7 +112,6 @@ export function FluidRendering({
   className,
   ...props
 }: FluidRenderingProps) {
-  delete (props as { textColor?: unknown }).textColor;
   const idBase = useId().replaceAll(":", "");
   const shadowFilterId = `${idBase}-fluid-rendering-shadow`;
   const imgMaskId = `${idBase}-img-mask`;

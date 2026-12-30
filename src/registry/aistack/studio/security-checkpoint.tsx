@@ -30,13 +30,15 @@ export interface SecurityCheckpointProps extends React.ComponentProps<"div"> {
 export interface SecurityCheckpointLineLayerProps extends React.ComponentProps<"div"> {
   lines: CheckpointLine[];
   mounted: boolean;
+}
+
+export interface SecurityCheckpointRedLinesProps extends SecurityCheckpointLineLayerProps {
   cardLeft: number;
 }
 
 export function SecurityCheckpointBlueLines({
   lines,
   mounted,
-  cardLeft: _cardLeft,
   className,
   ...props
 }: SecurityCheckpointLineLayerProps) {
@@ -78,7 +80,7 @@ export function SecurityCheckpointRedLines({
   cardLeft,
   className,
   ...props
-}: SecurityCheckpointLineLayerProps) {
+}: SecurityCheckpointRedLinesProps) {
   return (
     <div
       data-slot="security-checkpoint-red-lines"
@@ -281,7 +283,6 @@ export function SecurityCheckpoint({
       <SecurityCheckpointBlueLines
         lines={lines}
         mounted={mounted}
-        cardLeft={cardLeft}
       />
       <SecurityCheckpointRedLines
         lines={lines}
