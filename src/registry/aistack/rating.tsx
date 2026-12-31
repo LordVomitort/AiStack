@@ -81,7 +81,6 @@ function Stars({
   className,
   ...rest
 }: StarRatingProps) {
-  void _variant; //excluded from StarRatingProps on porpuse
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange);
   const [hover, setHover] = useState<number | null>(null);
   const [burst, setBurst] = useState({ upTo: 0, n: 0 });
@@ -212,7 +211,6 @@ function Thumbs({
   className,
   ...rest
 }: ThumbsRatingProps) {
-  void _variant; // excluded from ThumbsRatingProps on porpuse
   const [value, setValue] = useControllable(valueProp, defaultValue, onValueChange);
   const [burst, setBurst] = useState(0);
   const cls = ["ui-rtgc", "ui-rtgc--thumbs", className].filter(Boolean).join(" ");
