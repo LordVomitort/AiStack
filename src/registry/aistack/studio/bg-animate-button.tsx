@@ -148,8 +148,6 @@ const BgAnimateButton = React.forwardRef<HTMLButtonElement, UnifiedButtonProps>(
     },
     ref,
   ) => {
-    void variant; // Kept in the public props; excluded so they don't reach the DOM
-    void showBackground;
     const Comp = asChild ? Slot : "button";
 
     return (

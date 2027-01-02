@@ -115,7 +115,6 @@ export function FluidRendering({
   className,
   ...props
 }: FluidRenderingProps) {
-  void textColor; // kept for API compatibility
   const idBase = useId().replaceAll(":", "");
   const shadowFilterId = `${idBase}-fluid-rendering-shadow`;
   const imgMaskId = `${idBase}-img-mask`;

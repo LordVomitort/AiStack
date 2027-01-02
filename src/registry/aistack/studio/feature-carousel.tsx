@@ -574,7 +574,6 @@ export function FeatureCarousel({
   step4imgClass = defaultClasses.step4img,
   ...props
 }: FeatureCarouselProps) {
-  void step4imgClass; //kept for API compatibility
   const { currentNumber: step, increment } = useNumberCycler();
   const [isAnimating, setIsAnimating] = useState(false);
 

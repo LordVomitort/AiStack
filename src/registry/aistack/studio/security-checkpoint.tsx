@@ -40,7 +40,6 @@ export function SecurityCheckpointBlueLines({
   className,
   ...props
 }: SecurityCheckpointLineLayerProps) {
-  void _cardLeft; // kept for API compatibility
   return (
     <div
       data-slot="security-checkpoint-blue-lines"

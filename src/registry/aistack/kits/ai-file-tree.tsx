@@ -125,8 +125,7 @@ function useDemo(active: boolean) {
   }, [active, index]);
 
   return DEMO_FILES.slice(0, index + 1).map<ChangedFile>(
-    ({ ms, ...file }, i) => {
-      void ms; // excluded from file on purpose
+    ({ ms: _, ...file }, i) => {
 
       return i < index
         ? file

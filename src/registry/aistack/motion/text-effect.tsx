@@ -181,8 +181,7 @@ const createVariantsWithTransition = (
 ): Variants => {
   if (!transition) return baseVariants;
 
-  const { exit, ...mainTransition } = transition;
-  void exit; // strip exit from mainTransition; void avoids the unused-var warning
+  const { exit: _, ...mainTransition } = transition;
 
   return {
     ...baseVariants,
